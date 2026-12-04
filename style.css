@@ -1,0 +1,399 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+h1 {
+    color: purple;
+    font-size: 36px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;  
+}
+
+h2 {
+    color: purple;
+    font-size: 36px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center; 
+}
+
+h3 {
+    color: purple;
+    font-size: 36px;
+}
+
+body {
+    background-image: url('https://as2.ftcdn.net/v2/jpg/06/23/24/03/1000_F_623240349_aCmGPKwic0PIumohlr0jgYPzAozuJdE3.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+input, select, button {
+    margin: 10px;
+    padding: 10px;
+}
+
+/* RESULTS */
+
+.results__container {
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+    flex-direction: row;
+    
+}
+#results {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.result {
+    flex: 0 0 25%;
+    flex-wrap: wrap;              /* Each item takes up 25% of the container */
+    box-sizing: border-box;      /* Include padding and border in width */
+    padding: 10px;               /* Add some padding */
+    text-align: center; 
+    justify-content: center;
+    flex-direction: row;
+    display: grid;
+              
+}
+
+
+.results {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    display: grid;
+}
+
+#searchBtn {
+    color: purple;
+    border-radius: 50px;
+}
+
+#searchInput {
+    border-radius: 50px;
+}
+
+
+.movie {
+    width: 35%;
+}
+
+
+
+/*NAVIGATION BAR*/
+
+
+.nav__link {
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    padding: 0 50px;
+    font-size: 18px;
+    font-weight: 600;  
+}
+
+.nav__links {
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    padding: 0 50px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.nav__link--anchor {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    color: white;
+    text-decoration: none;
+}
+
+.nav__link--list {
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+    padding: 0 50px;
+    font-size: 18px;
+    font-weight: 600;  
+}
+
+.landing-page {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+#emailMenu {
+    background-color: purple;
+    border: 1px solid #ccc;
+    display: flex;
+     /* Position it relative to the page */
+    z-index: 1000; /* Make sure it appears on top */
+    border-radius: 50px;
+    text-align: right;
+    width: 1144px;
+
+}
+
+
+#email {
+    border-radius: 50px;
+    
+}
+
+.send__btn {
+    border-radius: 50px;
+    
+}
+
+/* BURGER MENU*/ 
+
+/* Basic styles for the navigation */
+nav {
+    position: relative;
+}
+
+/* Hide the nav links by default */
+.nav-links {
+    display: none; /* Hidden for mobile */
+    flex-direction: column; /* Stack links vertically */
+    background-color: purple; /* Dark background for visibility */
+    position: absolute; /* Positioning for dropdown */
+    width: 100%; /* Full width */
+}
+
+/* Show nav links when burger menu is active */
+.nav-links.active {
+    display: flex; /* Show the links when activated */
+}
+
+/* Style for the burger menu */
+.burger-menu {
+    cursor: pointer; /* Pointer cursor for interaction */
+    font-size: 30px; /* Size of the burger icon */
+    color: purple; /* White color for visibility */
+}
+
+
+
+
+
+/* FOOTER*/ 
+
+#personal-logo {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.footer__para {
+    color: white;
+    display: flex;
+    justify-content: center;
+}
+
+.footer__logo--popper {
+    display: flex;
+    justify-content: center;
+    color: white;
+    text-decoration: none;
+}
+
+.footer__anchor {
+    display: flex;
+    justify-content: center;
+    text-decoration: none;
+}
+
+
+
+.container {
+    margin-top: 60vh;
+}
+
+
+.footer {
+    margin: 0;
+    background-color: purple; /* A dark gray color */
+    color: white;           /* White text color for contrast */
+    padding: 0; 
+    width: 100%;        /* Add some padding for spacing */
+}
+
+
+
+
+/* RESPONSIVE LAYOUT */
+
+.results__container {
+    width: min(1100px, calc(100% - 32px));
+    margin: 0 auto;
+}
+
+.movie {
+    width: min(35%, 360px);
+    min-width: 0;
+}
+
+.movie img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+
+#emailMenu {
+    width: min(1144px, calc(100% - 32px));
+}
+
+.burger-menu {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    h1,
+    h2,
+    h3 {
+        text-align: center;
+    }
+
+    h1,
+    h2 {
+        font-size: clamp(28px, 6vw, 36px);
+    }
+
+    h3 {
+        font-size: 30px;
+    }
+
+    .nav__link--list {
+        padding: 0 20px;
+        gap: 18px;
+    }
+
+    .nav__link {
+        padding: 0;
+    }
+
+    .results__container {
+        width: min(100% - 24px, 600px);
+    }
+
+    .movie {
+        width: calc(50% - 10px);
+    }
+
+    .container {
+        margin-top: 30vh;
+    }
+}
+
+@media (max-width: 480px) {
+    nav {
+        align-items: flex-start;
+        padding: 12px;
+    }
+
+    .nav__link--list {
+        display: none;
+    }
+
+    .burger-menu {
+        display: block;
+        margin-left: auto;
+    }
+
+    .nav-links {
+        top: 58px;
+        right: 12px;
+        width: min(180px, calc(100% - 24px));
+        padding: 10px 0;
+        z-index: 10;
+    }
+
+    .nav-links a {
+        color: white;
+        padding: 10px 16px;
+        text-decoration: none;
+    }
+
+    #emailMenu {
+        width: calc(100% - 24px);
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    #emailMenu form {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 8px;
+    }
+
+    #email,
+    #searchInput,
+    #filterSelect,
+    #searchBtn {
+        width: min(100%, 320px);
+        margin: 6px;
+    }
+
+    .results__container {
+        width: calc(100% - 24px);
+    }
+
+    .movie {
+        width: 100%;
+    }
+
+    .movie h2 {
+        font-size: 24px;
+    }
+
+    #results {
+        gap: 14px;
+        padding: 0 12px;
+    }
+
+    .container {
+        margin-top: 20vh;
+    }
+
+    .footer__para {
+        padding: 0 12px;
+        text-align: center;
+    }
+}
