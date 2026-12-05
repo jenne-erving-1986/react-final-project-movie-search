@@ -146,6 +146,8 @@ input, select, button {
     padding: 0 50px;
     font-size: 18px;
     font-weight: 600;  
+    list-style: none;
+    margin: 0;
 }
 
 .landing-page {
@@ -191,6 +193,9 @@ nav {
     background-color: purple; /* Dark background for visibility */
     position: absolute; /* Positioning for dropdown */
     width: 100%; /* Full width */
+    list-style: none;
+    margin: 0;
+    padding-left: 0;
 }
 
 /* Show nav links when burger menu is active */
