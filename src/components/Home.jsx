@@ -20,6 +20,3 @@ export default function Home({ movies }) {
     </main>
   );
 }
-
-
-export default Home;

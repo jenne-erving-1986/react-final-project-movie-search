@@ -51,4 +51,3 @@ export default function Nav({ onMoviesFound }) {
 }
 
 
-export default Nav;
