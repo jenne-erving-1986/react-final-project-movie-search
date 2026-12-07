@@ -51,3 +51,20 @@ export default function Nav({ onMoviesFound }) {
 }
 
 
+function Nav({ onMoviesFound, onLoadingChange }) {
+  async function searchMovies(searchTerm) {
+    onLoadingChange(true);
+
+    try {
+      const response = await fetch(/* your OMDb URL */);
+      const data = await response.json();
+
+      onMoviesFound(data.Search ?? []);
+    } catch (error) {
+      console.error("Could not load movies:", error);
+      onMoviesFound([]);
+    } finally {
+      onLoadingChange(false);
+    }
+  }
+}
