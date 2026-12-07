@@ -1,3 +1,7 @@
+
+
+
+
 export default function Home({ movies }) {
   return (
     <main>
@@ -20,3 +24,8 @@ export default function Home({ movies }) {
     </main>
   );
 }
+
+
+
+
+

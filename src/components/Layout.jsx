@@ -4,21 +4,6 @@ import Home from "./Home";
 
 export default function Layout() {
   const [movies, setMovies] = useState([]);
-
-  return (
-    <>
-      <Nav onMoviesFound={setMovies} />
-      <Home movies={movies} />
-    </>
-  );
-}
-
-import { useState } from "react";
-import Nav from "./Nav";
-import Home from "./Home";
-
-export default function Layout() {
-  const [movies, setMovies] = useState([]);
   const [sort, setSort] = useState("all");
 
   const sortedMovies = [...movies];
@@ -41,3 +26,8 @@ export default function Layout() {
     </>
   );
 }
+
+// Layout.jsx
+
+
+
