@@ -2,7 +2,7 @@ import { useState } from "react";
 
 const API_KEY = "dfd5bcb6"; // Replace with your actual API key
 
-export default function Nav({ onMoviesFound }) {
+export default function Nav({ onMoviesFound, onLoadingChange }) {
   const [query, setQuery] = useState("");
   const [error, setError] = useState("");
 
@@ -15,6 +15,8 @@ export default function Nav({ onMoviesFound }) {
       setError("Enter a movie title to search.");
       return;
     }
+
+    onLoadingChange(true);
 
     try {
       const url = `https://www.omdbapi.com/?apikey=${API_KEY}&s=${encodeURIComponent(query.trim())}`;
@@ -30,11 +32,19 @@ export default function Nav({ onMoviesFound }) {
     } catch {
       onMoviesFound([]);
       setError("Could not reach OMDb. Check your connection and try again.");
+    } finally {
+      onLoadingChange(false);
     }
   }
 
   return (
-    <nav>
+    <nav className="nav">
+      <div className="logo">
+        <img src="/assets/fes-logo.png" alt="Logo" className="logo__img" />
+        <div className="logo__title">
+          <span>Simplified</span> Flix
+        </div>
+      </div>
       <form onSubmit={handleSearch}>
         <input
           type="search"
@@ -48,23 +58,4 @@ export default function Nav({ onMoviesFound }) {
       {error && <p role="alert">{error}</p>}
     </nav>
   );
-}
-
-
-function Nav({ onMoviesFound, onLoadingChange }) {
-  async function searchMovies(searchTerm) {
-    onLoadingChange(true);
-
-    try {
-      const response = await fetch(/* your OMDb URL */);
-      const data = await response.json();
-
-      onMoviesFound(data.Search ?? []);
-    } catch (error) {
-      console.error("Could not load movies:", error);
-      onMoviesFound([]);
-    } finally {
-      onLoadingChange(false);
-    }
-  }
 }
