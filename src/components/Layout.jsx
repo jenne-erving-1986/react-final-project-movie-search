@@ -38,7 +38,15 @@ export default function Layout() {
       </select>
 
       {loading ? (
-        <p role="status">Loading movies...</p>
+        <div className="movies-grid">
+  {Array.from({ length: 6 }, (_, index) => (
+    <div className="movie-card" key={index}>
+      <div className="movie-card__img--skeleton" />
+      <div className="movie-card__title--skeleton" />
+      <div className="movie-card__year--skeleton" />
+    </div>
+  ))}
+</div>
       ) : (
         <Home movies={sortedMovies} />
       )}

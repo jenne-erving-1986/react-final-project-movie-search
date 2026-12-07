@@ -1,31 +1,19 @@
-
-
-
-
 export default function Home({ movies }) {
   return (
-    <main>
-      <div className="movie-grid">
+    <main className="main">
+      <div className="movies-grid">
         {movies.map((movie) => (
           <article key={movie.imdbID} className="movie-card">
             <img
-              src={
-                movie.Poster !== "N/A"
-                  ? movie.Poster
-                  : "/placeholder.png"
-              }
+              className="movie-card__img"
+              src={movie.Poster !== "N/A" ? movie.Poster : "/placeholder.png"}
               alt={`${movie.Title} poster`}
             />
-            <h2>{movie.Title}</h2>
-            <p>{movie.Year}</p>
+            <h2 className="movie-card__title">{movie.Title}</h2>
+            <p className="movie-card__year">{movie.Year}</p>
           </article>
         ))}
       </div>
     </main>
   );
 }
-
-
-
-
-
