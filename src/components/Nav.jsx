@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-const API_KEY = "dfd5bcb6"; // Replace with your actual API key
+const API_KEY = "dfd5bcb6"; 
 
 export default function Nav({ onMoviesFound, onLoadingChange }) {
   const [query, setQuery] = useState("");
@@ -40,7 +40,7 @@ export default function Nav({ onMoviesFound, onLoadingChange }) {
   return (
     <nav className="nav">
       <div className="logo">
-        <img src="/assets/fes-logo.png" alt="Logo" className="logo__img" />
+        <img src="./assets/fes-logo.png" alt="Logo" className="logo__img" />
         <div className="logo__title">
           <span>Simplified</span> Flix
         </div>

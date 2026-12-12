@@ -117,6 +117,7 @@ a {
   position: relative;
   display: flex;
   align-items: center;
+  
 }
 
 .search-form__input {
