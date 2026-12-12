@@ -1,25 +1,17 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-const API_KEY = "dfd5bcb6"; 
+const API_KEY = "dfd5bcb6";
 
 export default function Nav({ onMoviesFound, onLoadingChange }) {
   const [query, setQuery] = useState("");
   const [error, setError] = useState("");
 
-  async function handleSearch(event) {
-    event.preventDefault();
+  async function searchMovies(searchTerm) {
     setError("");
-
-    if (!query.trim()) {
-      onMoviesFound([]);
-      setError("Enter a movie title to search.");
-      return;
-    }
-
     onLoadingChange(true);
 
     try {
-      const url = `https://www.omdbapi.com/?apikey=${API_KEY}&s=${encodeURIComponent(query.trim())}`;
+      const url = `https://www.omdbapi.com/?apikey=${API_KEY}&s=${encodeURIComponent(searchTerm)}`;
       const response = await fetch(url);
       const data = await response.json();
 
@@ -31,31 +23,40 @@ export default function Nav({ onMoviesFound, onLoadingChange }) {
       }
     } catch {
       onMoviesFound([]);
-      setError("Could not reach OMDb. Check your connection and try again.");
+      setError("Something went wrong while fetching movies.");
     } finally {
       onLoadingChange(false);
     }
   }
 
+  useEffect(() => {
+    searchMovies("Avengers");
+  }, []);
+
+  async function handleSearch(event) {
+    event.preventDefault();
+
+    if (!query.trim()) {
+      onMoviesFound([]);
+      setError("Enter a movie title to search.");
+      return;
+    }
+
+    await searchMovies(query.trim());
+  }
+  
   return (
-    <nav className="nav">
-      <div className="logo">
-        <img src="./assets/fes-logo.png" alt="Logo" className="logo__img" />
-        <div className="logo__title">
-          <span>Simplified</span> Flix
-        </div>
-      </div>
+    <nav>
       <form onSubmit={handleSearch}>
         <input
-          type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search movies..."
-          aria-label="Search movies"
+          placeholder="Search movies"
         />
         <button type="submit">Search</button>
       </form>
-      {error && <p role="alert">{error}</p>}
+
+      {error && <p>{error}</p>}
     </nav>
   );
 }
