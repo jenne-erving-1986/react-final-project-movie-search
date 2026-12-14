@@ -138,7 +138,7 @@ a {
   border: 2px solid #00ff2a;
 }
 
-.search-form__button {
+.-form__button {
   position: absolute;
   right: 4px;
   display: flex;
@@ -475,6 +475,43 @@ footer {
 
 
 
+
+.search-form__field {
+  position: relative;
+}
+
+.search-form__input {
+  width: 100%;
+  padding: 12px 90px 12px 12px; /* Leave room for the button */
+  box-sizing: border-box;
+}
+
+
+
+
+
+.search-form__button {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.search-form__icon {
+  width: 18px;
+  height: 18px;
+}
+
+
+.sort-select {
+  border: 1px solid gray;
+  padding: 2px;
+  border-radius: 16px;
+  font-family: "Geist", sans-serif;
+  margin-left: 8px;
+  cursor: pointer;
+  
+}
 
 
 /* Responsive Design */

@@ -29,7 +29,7 @@ export default function Layout() {
         onLoadingChange={setLoading}
       />
 
-      <select value={sort} onChange={(event) => setSort(event.target.value)}>
+      <select className="sort-select" value={sort} onChange={(event) => setSort(event.target.value)}>
         <option value="all">All</option>
         <option value="newest">Newest</option>
         <option value="oldest">Oldest</option>

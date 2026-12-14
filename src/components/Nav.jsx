@@ -44,16 +44,41 @@ export default function Nav({ onMoviesFound, onLoadingChange }) {
 
     await searchMovies(query.trim());
   }
-  
+
   return (
-    <nav>
-      <form onSubmit={handleSearch}>
-        <input
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search movies"
-        />
-        <button type="submit">Search</button>
+    <nav className="nav">
+      <div className="logo">
+        <img src="/assets/fes-logo.png" alt="Logo" className="logo__img" />
+        <h2 className="logo__title">
+          Simplified <span>Flix</span>
+        </h2>
+      </div>
+      <form className="search-form" onSubmit={handleSearch}>
+        <div className="search-form__group">
+          <input
+            type="search"
+            className="search-form__input"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Search movies"
+          />
+          <button
+            type="submit"
+            className="search-form__button"
+            aria-label="Search"
+          >
+            <svg
+              className="search-form__icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-4-4" />
+            </svg>
+          </button>
+        </div>
       </form>
 
       {error && <p>{error}</p>}
