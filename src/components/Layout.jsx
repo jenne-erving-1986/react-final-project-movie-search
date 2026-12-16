@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Nav from "./Nav";
 import Home from "./Home";
+import Footer from "./Footer";
 
 export default function Layout() {
   const [movies, setMovies] = useState([]);
@@ -50,6 +51,7 @@ export default function Layout() {
       ) : (
         <Home movies={sortedMovies} />
       )}
+      <Footer />
     </>
   );
 }
