@@ -10,7 +10,7 @@ export default function MovieCard({ movie }) {
       <article className="movie-card">
         {movie.Poster && movie.Poster !== "N/A" ? (
           <img
-            className="movie-card__poster"
+            className="movie-card__poster-placeholder"
             src={movie.Poster}
             alt={`Poster for ${movie.Title}`}
           />

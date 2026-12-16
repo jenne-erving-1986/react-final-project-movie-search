@@ -4,7 +4,7 @@ import { useParams } from "react-router-dom";
 const API_KEY = "dfd5bcb6";
 
 export default function MovieDetails() {
-  const { id } = useParams();
+  const { imdbID } = useParams();
   const [movie, setMovie] = useState(null);
   const [error, setError] = useState("");
 
@@ -12,7 +12,7 @@ export default function MovieDetails() {
     async function fetchMovie() {
       try {
         const response = await fetch(
-          `https://www.omdbapi.com/?apikey=${API_KEY}&i=${encodeURIComponent(id)}`
+          `https://www.omdbapi.com/?apikey=${API_KEY}&i=${encodeURIComponent(imdbID)}`
         );
         const data = await response.json();
 
@@ -27,7 +27,7 @@ export default function MovieDetails() {
     }
 
     fetchMovie();
-  }, [id]);
+  }, [imdbID]);
 
   if (error) return <p>{error}</p>;
   if (!movie) return <p>Loading movie details...</p>;

@@ -6,7 +6,7 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<Layout />} />
-      <Route path="/movie/:imdbID" element={<MovieDetails />} />
+      <Route path="/movies/:imdbID" element={<MovieDetails />} />
     </Routes>
   );
 }
