@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import Footer from "./Footer";
 
 const API_KEY = "dfd5bcb6";
 
@@ -42,4 +43,5 @@ export default function MovieDetails() {
       <p className="details__rating">Rating: {movie.imdbRating}</p>
     </main>
   );
+  <Footer />
 }

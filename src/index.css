@@ -494,7 +494,7 @@ footer {
   position: absolute;
   right: 8px;
   top: 50%;
-  transform: translateY(-50%);
+  transform: translateY(-77%);
 }
 
 .search-form__icon {
@@ -515,7 +515,7 @@ footer {
 
 .details__title {
   font-size: 24px;
-  margin: 0;
+  margin: 10px 0;
   color: #333;
 }
 
@@ -530,6 +530,7 @@ footer {
   color: #444;
   line-height: 1.6;
   text-align: center;
+  box-shadow: 4px 4px 20px rgb(0, 0,0, 0.1);
 }
 
 .details__actors,
@@ -541,6 +542,7 @@ footer {
   margin-top: 8px;
   text-align: center;
   margin-left: 40 px;
+  box-shadow: 4px 4px 20px rgb(0, 0,0, 0.1);
 }
 
 .details__main {
@@ -550,6 +552,8 @@ footer {
   background-color: rgba(255, 255, 255, 0.5);
   border-radius: 12px;
   box-shadow: 4px 4px 20px rgb(0, 0,0, 0.1);
+  display: flex;
+  flex-direction: column;
 }
 
 

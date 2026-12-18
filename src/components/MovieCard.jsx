@@ -13,6 +13,10 @@ export default function MovieCard({ movie }) {
             className="movie-card__poster-placeholder"
             src={movie.Poster}
             alt={`Poster for ${movie.Title}`}
+            onError={(event) => {
+              event.currentTarget.onerror = null; // Prevent a loop if the fallback also fails
+              event.currentTarget.src = "./assets/jennes-logo2.PNG";
+            }}
           />
         ) : (
           <div className="movie-card__poster movie-card__poster--missing">
@@ -26,6 +30,3 @@ export default function MovieCard({ movie }) {
     </Link>
   );
 }
-
-
-
