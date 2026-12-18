@@ -33,13 +33,13 @@ export default function MovieDetails() {
   if (!movie) return <p>Loading movie details...</p>;
 
   return (
-    <main>
-      <h1>{movie.Title}</h1>
-      <img src={movie.Poster} alt={`${movie.Title} poster`} />
-      <p>{movie.Plot}</p>
-      <p>Actors: {movie.Actors}</p>
-      <p>Genre: {movie.Genre}</p>
-      <p>Rating: {movie.imdbRating}</p>
+    <main className="details__main">
+      <h1 className="details__title">{movie.Title}</h1>
+      <img src={movie.Poster} className="details__poster" alt={`${movie.Title} poster`} />
+      <p className="details__para">{movie.Plot}</p>
+      <p className="details__actors">Actors: {movie.Actors}</p>
+      <p className="details__genre">Genre: {movie.Genre}</p>
+      <p className="details__rating">Rating: {movie.imdbRating}</p>
     </main>
   );
 }

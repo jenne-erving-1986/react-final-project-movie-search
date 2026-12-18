@@ -510,7 +510,46 @@ footer {
   font-family: "Geist", sans-serif;
   margin-left: 8px;
   cursor: pointer;
-  
+}
+
+
+.details__title {
+  font-size: 24px;
+  margin: 0;
+  color: #333;
+}
+
+.details__poster {
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.details__para {
+  font-size: 16px;
+  color: #444;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.details__actors,
+.details__genre,
+.details__rating {
+  font-size: 16px;
+  color: #444;
+  line-height: 1.6;
+  margin-top: 8px;
+  text-align: center;
+  margin-left: 40 px;
+}
+
+.details__main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: 12px;
+  box-shadow: 4px 4px 20px rgb(0, 0,0, 0.1);
 }
 
 
